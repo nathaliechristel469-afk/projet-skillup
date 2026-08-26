@@ -1,6 +1,6 @@
 # SkillUp
 
-SkillUp est une plateforme de formation en ligne construite avec Flask. Elle permet aux utilisateurs de consulter des cours, suivre des lecons et repondre a des quiz. Les administrateurs peuvent enrichir les cours avec des lecons et des ressources multimedia.
+SkillUp est une plateforme de formation en ligne construite avec Flask. Elle permet aux eleves de suivre des cours adaptes a leur classe, de consulter differents types de ressources et de valider leurs connaissances grace aux quiz. Les administrateurs peuvent enrichir les cours avec des lecons et des ressources multimedia.
 
 ## Fonctionnalites
 
