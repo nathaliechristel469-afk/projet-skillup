@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block titre %}
+{{ _('Accueil') }} - SkillUp
+{% endblock %}
+
+{% block contenu %}
+
+<section class="hero">
+
+    <h1>
+        {{ _('Bienvenue sur SkillUp') }}
+    </h1>
+
+    <p>
+        {{ _('Développez vos compétences en code, couture et restauration grâce à nos formations structurées.') }}
+    </p>
+
+    <div class="hero-buttons">
+
+        <a href="{{ url_for('connexion') }}"
+           class="btn btn-primary">
+            {{ _('Connexion') }}
+        </a>
+
+        <a href="{{ url_for('inscription') }}"
+           class="btn btn-secondary">
+            {{ _("S'inscrire") }}
+        </a>
+
+        <a href="{{ url_for('liste_cours') }}"
+           class="btn btn-outline">
+            {{ _('Tous les cours') }}
+        </a>
+
+    </div>
+
+</section>
+
+
+<section>
+
+    <h2>
+        {{ _('Nos formations') }}
+    </h2>
+
+    <div class="category-grid">
+
+        {% for cours in categories_cours %}
+
+    <div class="card">
+
+        <h3>
+            {{ texte_multilingue(cours, 'categorie') }}
+        </h3>
+
+        <a href="{{ url_for('liste_cours', categorie=cours.categorie) }}"
+           class="btn btn-primary">
+            {{ _('Voir les cours') }}
+        </a>
+
+    </div>
+
+        {% else %}
+            <div class="card">
+
+                <p>
+                    {{ _('Aucune formation disponible pour le moment.') }}
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

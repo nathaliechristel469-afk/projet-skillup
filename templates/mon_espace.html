@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block titre %}
+{{ _('Mon espace') }} - SkillUp
+{% endblock %}
+
+{% block contenu %}
+
+<h1>
+    {{ _('Mon espace') }}
+</h1>
+
+{% if current_user.is_admin %}
+<section class="admin-access-panel">
+    <div>
+        <h2>{{ _('Espace administrateur') }}</h2>
+        <p>{{ _('Gérez les cours, les leçons, les classes et les ressources multimédias.') }}</p>
+    </div>
+    <a href="{{ url_for('administration') }}" class="btn btn-primary">
+        {{ _('Ouvrir l’administration') }} →
+    </a>
+</section>
+{% endif %}
+
+<section class="dashboard-summary">
+    <div class="summary-card">
+        <strong>{{ cours_progression|selectattr('pourcentage', 'equalto', 100)|list|length }}</strong>
+        <span>{{ _('Cours terminés') }}</span>
+    </div>
+    <div class="summary-card">
+        <strong>{{ cours_progression|sum(attribute='lecons_terminees') }}</strong>
+        <span>{{ _('Leçons validées') }}</span>
+    </div>
+    <div class="summary-card">
+        <strong>{{ resultats|length }}</strong>
+        <span>{{ _('Quiz réalisés') }}</span>
+    </div>
+</section>
+
+<h2>{{ _('Ma progression') }}</h2>
+<section class="progress-grid">
+    {% for progression in cours_progression %}
+        <article class="progress-card">
+            <div class="progress-card-header">
+                <h3>{{ texte_multilingue(progression.cours, 'titre') }}</h3>
+                <strong>{{ progression.pourcentage }}%</strong>
+            </div>
+            <div class="progress-track">
+                <div class="progress-value" style="width: {{ progression.pourcentage }}%;"></div>
+            </div>
+            <p>{{ progression.lecons_terminees }} / {{ progression.total_lecons }} {{ _('leçons validées') }}</p>
+            {% if progression.prochaine_lecon %}
+                <a href="{{ url_for('voir_lecon', lecon_id=progression.prochaine_lecon.id) }}" class="btn btn-primary">
+                    {{ _('Continuer le cours') }} →
+                </a>
+            {% endif %}
+        </article>
+    {% else %}
+        <p>{{ _('Aucun cours disponible.') }}</p>
+    {% endfor %}
+</section>
+
+<h2>
+    {{ _('Mes résultats de quiz') }}
+</h2>
+
+{% if resultats %}
+
+    {% for resultat in resultats %}
+
+        <div class="resultat-quiz">
+
+            <h3>
+                {{ _('Leçon') }} :
+                {{ texte_multilingue(resultat.lecon, 'titre') }}
+            </h3>
+
+            <p>
+                {{ _('Score') }} :
+                {{ resultat.score }}
+            </p>
+
+            {% if resultat.reussi %}
+
+                <p style="color: green; font-weight: bold;">
+                    {{ _('Quiz réussi') }}
+                </p>
+
+            {% else %}
+
+                <p style="color: red; font-weight: bold;">
+                    {{ _('Quiz à revoir') }}
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        <hr>
+
+    {% endfor %}
+
+{% else %}
+
+    <p>
+        {{ _('Vous n\'avez encore passé aucun quiz.') }}
+    </p>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block titre %}
+{{ _('Connexion') }} - SkillUp
+{% endblock %}
+
+{% block contenu %}
+
+<div class="form-card">
+
+    {% if inscription_reussie %}
+
+        <div class="alert alert-success">
+
+            <strong>
+                {{ _('Inscription réussie !') }}
+            </strong>
+
+            <br>
+
+            {{ _('Veuillez vous connecter.') }}
+
+        </div>
+
+    {% endif %}
+
+
+    {% if erreur_connexion %}
+
+        <div class="alert alert-danger">
+            {{ _('Email ou mot de passe incorrect.') }}
+        </div>
+
+    {% endif %}
+
+
+    <h1>
+        {{ _('Se connecter') }}
+    </h1>
+
+
+        <form method="POST"
+            action="{{ url_for('connexion', next=request.args.get('next', '')) }}">
+
+        {{ form.hidden_tag() }}
+
+
+        <div class="form-group">
+
+            {{ form.email.label }}
+
+            {{ form.email(
+                class="form-control",
+                placeholder=_("Votre adresse email")
+            ) }}
+
+            {% for erreur in form.email.errors %}
+
+                <small class="error">
+                    {{ erreur }}
+                </small>
+
+            {% endfor %}
+
+        </div>
+
+
+        <div class="form-group">
+
+            {{ form.mot_passe.label }}
+
+            {{ form.mot_passe(
+                class="form-control",
+                placeholder=_("Votre mot de passe")
+            ) }}
+
+            {% for erreur in form.mot_passe.errors %}
+
+                <small class="error">
+                    {{ erreur }}
+                </small>
+
+            {% endfor %}
+
+        </div>
+
+
+        <button
+            type="submit"
+            class="btn btn-primary btn-block"
+        >
+            {{ _('Connexion') }}
+        </button>
+
+    </form>
+
+
+    <p class="form-footer">
+
+        {{ _("Vous n'avez pas encore de compte ?") }}
+
+        <a href="{{ url_for('inscription') }}">
+            {{ _("S'inscrire") }}
+        </a>
+
+    </p>
+
+    <p class="form-footer">
+        <a href="{{ url_for('inscription_admin') }}">
+            Créer un compte administrateur
+        </a>
+    </p>
+
+</div>
+
+{% endblock %}

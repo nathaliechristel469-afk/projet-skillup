@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block titre %}
+{{ _('Tous les cours') }} - SkillUp
+{% endblock %}
+
+{% block contenu %}
+
+<h1>
+    {{ _('Tous les cours') }}
+</h1><div class="categories"><a href="{{ url_for('liste_cours') }}"
+   class="btn btn-outline">
+    {{ _('Tous') }}
+</a>
+
+{% for cours_cat in categories %}
+
+    <a href="{{ url_for('liste_cours', categorie=cours_cat.categorie) }}"
+       class="btn btn-outline">
+        {{ texte_multilingue(cours_cat, 'categorie') }}
+    </a>
+
+{% endfor %}
+</div><div class="course-grid">{% for cours in cours %}
+
+    <div class="card">
+
+        <h2>
+            {{ texte_multilingue(cours, 'titre') }}
+        </h2>
+
+        <p>
+            {{ texte_multilingue(cours, 'description') }}
+        </p>
+
+        <p>
+            <strong>
+                {{ _('Catégorie') }} :
+            </strong>
+
+            {{ texte_multilingue(cours, 'categorie') }}
+
+        </p>
+
+        <a href="{{ url_for('detail_cours', cours_id=cours.id) }}"
+           class="btn btn-primary">
+            {{ _('Voir le cours') }}
+        </a>
+
+    </div>
+
+{% else %}
+
+    <p>
+        {{ _('Aucun cours disponible.') }}
+    </p>
+
+{% endfor %}
+
+</div>{% endblock %}

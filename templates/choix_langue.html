@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="{{ langue }}">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        SkillUp - {{ _('Choisissez votre langue') }}
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+
+</head>
+
+<body>
+
+<main class="container">
+
+    <h1>
+        {{ _('Choisissez votre langue') }}
+    </h1>
+
+    <button type="button"
+            class="theme-toggle"
+            data-theme-toggle
+            aria-label="Activer le mode sombre"
+            title="Mode sombre">☾</button>
+
+    <form method="POST">
+
+        <button type="submit"
+                name="langue"
+                value="fr">
+            🇫🇷 {{ _('Français') }}
+        </button>
+
+        <button type="submit"
+                name="langue"
+                value="en">
+            🇬🇧 {{ _('English') }}
+        </button>
+
+        <button type="submit"
+                name="langue"
+                value="es">
+            🇪🇸 {{ _('Español') }}
+        </button>
+
+        <button type="submit"
+                name="langue"
+                value="zh">
+            🇨🇳 {{ _('中文') }}
+        </button>
+
+    </form>
+
+</main>
+
+</body>
+
+</html>

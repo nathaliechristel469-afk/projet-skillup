@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block titre %}{{ _('Accès administrateur') }} - SkillUp{% endblock %}
+
+{% block contenu %}
+<div class="form-card admin-access-card">
+    <h1>{{ _('Espace réservé à l’administrateur') }}</h1>
+    <div class="alert alert-info">
+        {{ _('Cet espace est réservé à l’administrateur. Votre compte élève ne peut pas gérer les cours et les ressources.') }}
+    </div>
+    <a class="form-footer" href="{{ url_for('accueil') }}">{{ _('Retour à l’accueil') }}</a>
+</div>
+{% endblock %}

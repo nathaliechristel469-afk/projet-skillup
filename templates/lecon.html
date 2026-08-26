@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{% block titre %}
+{{ texte_multilingue(lecon, 'titre') }} - SkillUp
+{% endblock %}
+
+{% block contenu %}
+
+<a href="{{ url_for('detail_cours', cours_id=cours.id) }}">
+    ← {{ _('Retour au cours') }}
+</a>
+
+<h1>
+    {{ texte_multilingue(lecon, 'titre') }}
+</h1>
+
+<div class="lesson-content">
+
+    {{ texte_multilingue(lecon, 'contenu') }}
+
+</div>
+
+{% if lecon.medias %}
+<section class="media-section">
+    <h2>{{ _('Ressources de la leçon') }}</h2>
+    {% for media in lecon.medias %}
+        {% if media.type_media == 'image' %}
+            <img class="lesson-media-image" src="{{ url_for('media_fichier', nom_fichier=media.chemin) }}" alt="{{ media.nom }}">
+        {% elif media.type_media == 'video' %}
+            <div class="video-player"><video class="lesson-media" controls preload="metadata" playsinline><source src="{{ url_for('media_fichier', nom_fichier=media.chemin) }}" type="{{ mime_media(media.chemin) }}">{{ _('Votre navigateur ne peut pas lire cette vidéo.') }}</video><button type="button" class="audio-button" onclick="activerSon(this)">{{ _('Activer le son') }}</button></div>
+        {% else %}
+            <a class="media-link" href="{{ url_for('media_fichier', nom_fichier=media.chemin) }}" target="_blank" rel="noopener">{{ media.nom }} (PDF)</a>
+        {% endif %}
+    {% endfor %}
+</section>
+{% endif %}
+
+
+{% if questions %}
+
+<section class="quiz-section">
+
+    <h2>
+        {{ _('Quiz de la leçon') }}
+    </h2>
+
+    <p>
+        {{ _('Répondez aux questions puis validez.') }}
+    </p>
+
+    <form method="POST">
+
+        {% for question in questions %}
+
+            <div class="quiz-question">
+
+                <h3>
+                    {{ loop.index }}.
+                    {{ texte_multilingue(question, 'question') }}
+                </h3>
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="question_{{ question.id }}"
+                        value="a"
+                        required
+                    >
+
+                    {{ texte_multilingue(question, 'reponse_a') }}
+
+                </label>
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="question_{{ question.id }}"
+                        value="b"
+                    >
+
+                    {{ texte_multilingue(question, 'reponse_b') }}
+
+                </label>
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="question_{{ question.id }}"
+                        value="c"
+                    >
+
+                    {{ texte_multilingue(question, 'reponse_c') }}
+
+                </label>
+
+            </div>
+
+        {% endfor %}
+
+        <button
+            type="submit"
+            class="btn btn-primary"
+        >
+            {{ _('Valider le quiz') }}
+        </button>
+
+    </form>
+
+    {% if quiz_envoye %}
+
+        <div class="quiz-result">
+
+            <h3>
+                {{ _('Quiz terminé !') }}
+            </h3>
+
+            <p>
+                {{ _('Votre quiz a été enregistré.') }}
+            </p>
+
+            <a
+                href="{{ url_for('resultat_quiz', lecon_id=lecon.id) }}"
+                class="btn btn-primary"
+            >
+                {{ _('Voir mon résultat') }}
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% else %}
+
+<div class="alert alert-info">
+
+    {{ _('Aucun quiz n\'est encore disponible pour cette leçon.') }}
+
+</div>
+
+{% endif %}
+
+
+<div class="lesson-navigation">
+
+    {% if lecon_suivante %}
+
+        <a
+            href="{{ url_for('voir_lecon', lecon_id=lecon_suivante.id) }}"
+            class="btn btn-primary"
+        >
+            {{ _('Leçon suivante') }} →
+        </a>
+
+    {% else %}
+
+        <a
+            href="{{ url_for('detail_cours', cours_id=cours.id) }}"
+            class="btn btn-primary"
+        >
+            {{ _('Terminer le cours') }}
+        </a>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block titre %}Quiz — {{ cours.titre }}{% endblock %}
+
+{% block contenu %}
+<p><a href="{{ url_for('detail_cours', cours_id=cours.id) }}">← Retour au cours</a></p>
+
+<h1>Quiz — {{ cours.titre }}</h1>
+<p style="color:var(--gray);">Répondez aux {{ questions|length }} question(s) puis validez.</p>
+
+<form method="POST">
+    {% for question in questions %}
+    <div class="quiz-question">
+        <h3>{{ loop.index }}. {{ question.question }}</h3>
+        <label class="quiz-option">
+            <input type="radio" name="question_{{ question.id }}" value="a" required>
+            {{ question.reponse_a }}
+        </label>
+        <label class="quiz-option">
+            <input type="radio" name="question_{{ question.id }}" value="b">
+            {{ question.reponse_b }}
+        </label>
+        <label class="quiz-option">
+            <input type="radio" name="question_{{ question.id }}" value="c">
+            {{ question.reponse_c }}
+        </label>
+    </div>
+    {% endfor %}
+    <button type="submit" class="btn btn-primary btn-block">Valider mes réponses</button>
+</form>
+{% endblock %}

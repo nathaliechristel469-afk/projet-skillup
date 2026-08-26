@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block titre %}
+{{ _('Résultat du quiz') }} - SkillUp
+{% endblock %}
+
+{% block contenu %}
+
+<div class="resultat-card">
+
+    <h1>
+        {{ _('Résultat du quiz') }}
+    </h1>
+
+    <h2>
+        {{ texte_multilingue(lecon, 'titre') }}
+    </h2>
+
+    <div class="score">
+
+        <span class="score-number">
+            {{ resultat.score }}
+        </span>
+
+        / {{ total }}
+
+    </div>
+
+    {% if resultat.reussi %}
+
+        <div class="alert alert-success">
+
+            <h3>
+                {{ _('Félicitations !') }}
+            </h3>
+
+            <p>
+                {{ _('Vous avez réussi le quiz.') }}
+            </p>
+
+        </div>
+
+    {% else %}
+
+        <div class="alert alert-danger">
+
+            <h3>
+                {{ _('Quiz non réussi') }}
+            </h3>
+
+            <p>
+                {{ _('Revoyez la leçon et essayez encore.') }}
+            </p>
+
+        </div>
+
+    {% endif %}
+
+    <div class="resultat-actions">
+
+        <a
+            href="{{ url_for('voir_lecon', lecon_id=lecon.id) }}"
+            class="btn btn-primary"
+        >
+            {{ _('Refaire le quiz') }}
+        </a>
+
+        <a
+            href="{{ url_for('mon_espace') }}"
+            class="btn btn-secondary"
+        >
+            {{ _('Mon espace') }}
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block titre %}
+{{ texte_multilingue(cours, 'titre') }} - SkillUp
+{% endblock %}
+
+{% block contenu %}
+
+<a href="{{ url_for('liste_cours') }}">
+    ← {{ _('Retour aux cours') }}
+</a>
+
+<h1>
+    {{ texte_multilingue(cours, 'titre') }}
+</h1>
+
+<p>
+    {{ texte_multilingue(cours, 'description') }}
+</p>
+
+<h2>
+    {{ _('Programme du cours') }}
+</h2>
+
+{% for chapitre in cours.chapitres %}
+
+    <div class="chapter">
+
+        <h3>
+            {{ _('Chapitre') }} {{ loop.index }} :
+            {{ texte_multilingue(chapitre, 'titre') }}
+        </h3>
+
+        {% for lecon in chapitre.lecons %}
+
+            {% if current_user.is_authenticated %}
+
+                <a href="{{ url_for('voir_lecon', lecon_id=lecon.id) }}"
+                   class="lesson-link">
+
+                    {{ _('Leçon') }} {{ loop.index }} :
+                    {{ texte_multilingue(lecon, 'titre') }}
+
+                </a>
+
+            {% else %}
+
+                <a href="{{ url_for('connexion', next=url_for('voir_lecon', lecon_id=lecon.id)) }}"
+                   class="lesson-link">
+
+                    {{ _('Leçon') }} {{ loop.index }} :
+                    {{ texte_multilingue(lecon, 'titre') }}
+                    — {{ _('Se connecter') }}
+
+                </a>
+
+            {% endif %}
+
+        {% endfor %}
+
+        {% if chapitre.medias %}
+        <div class="chapter-resources media-section">
+            <h4>{{ _('Ressources du chapitre') }}</h4>
+            {% for media in chapitre.medias %}
+                {% if media.type_media == 'image' %}
+                    <img class="lesson-media-image" src="{{ url_for('media_fichier', nom_fichier=media.chemin) }}" alt="{{ media.nom }}">
+                {% elif media.type_media == 'video' %}
+                    <div class="video-player"><video class="lesson-media" controls preload="metadata" playsinline><source src="{{ url_for('media_fichier', nom_fichier=media.chemin) }}" type="{{ mime_media(media.chemin) }}">{{ _('Votre navigateur ne peut pas lire cette vidéo.') }}</video><button type="button" class="audio-button" onclick="activerSon(this)">{{ _('Activer le son') }}</button></div>
+                {% else %}
+                    <a class="media-link" href="{{ url_for('media_fichier', nom_fichier=media.chemin) }}" target="_blank" rel="noopener">{{ media.nom }} (PDF)</a>
+                {% endif %}
+            {% endfor %}
+        </div>
+        {% endif %}
+
+    </div>
+
+{% else %}
+
+    <p>
+        {{ _('Aucun chapitre disponible.') }}
+    </p>
+
+{% endfor %}
+
+{% if cours.medias %}
+<section class="media-section">
+    <h2>{{ _('Ressources à la fin du cours') }}</h2>
+    {% for media in cours.medias if media.chapitre_id is none and media.lecon_id is none %}
+        {% if media.type_media == 'image' %}
+            <img class="lesson-media-image" src="{{ url_for('media_fichier', nom_fichier=media.chemin) }}" alt="{{ media.nom }}">
+        {% elif media.type_media == 'video' %}
+            <div class="video-player"><video class="lesson-media" controls preload="metadata" playsinline><source src="{{ url_for('media_fichier', nom_fichier=media.chemin) }}" type="{{ mime_media(media.chemin) }}">{{ _('Votre navigateur ne peut pas lire cette vidéo.') }}</video><button type="button" class="audio-button" onclick="activerSon(this)">{{ _('Activer le son') }}</button></div>
+        {% else %}
+            <a class="media-link" href="{{ url_for('media_fichier', nom_fichier=media.chemin) }}" target="_blank" rel="noopener">{{ media.nom }} (PDF)</a>
+        {% endif %}
+    {% endfor %}
+</section>
+{% endif %}
+
+{% endblock %}

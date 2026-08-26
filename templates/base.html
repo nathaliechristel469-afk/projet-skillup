@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="{{ langue }}">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block titre %}SkillUp{% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+    <script>
+        function activerSon(button) {
+            const video = button.previousElementSibling;
+            video.muted = false;
+            video.volume = 1;
+            video.play().catch(function () {});
+            button.textContent = {{ _('Son activé')|tojson }};
+        }
+    </script>
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="nav-container">
+
+        <a href="{{ url_for('accueil') }}"
+           class="logo">
+            SkillUp
+        </a>
+
+        <nav>
+
+            <a href="{{ url_for('accueil') }}">
+                {{ _('Accueil') }}
+            </a>
+
+            <a href="{{ url_for('liste_cours') }}">
+                {{ _('Tous les cours') }}
+            </a>
+
+            {% if current_user.is_authenticated %}
+
+                {% if current_user.is_admin %}
+                    <a href="{{ url_for('administration') }}">
+                        {{ _('Administration') }}
+                    </a>
+                {% endif %}
+
+                <a href="{{ url_for('mon_espace') }}">
+                    {{ _('Mon espace') }}
+                </a>
+
+                <a href="{{ url_for('deconnexion') }}"
+                   class="btn btn-secondary">
+                    {{ _('Déconnexion') }}
+                </a>
+
+            {% else %}
+
+                <a href="{{ url_for('connexion') }}"
+                   class="btn btn-secondary">
+                    {{ _('Connexion') }}
+                </a>
+
+                <a href="{{ url_for('inscription') }}"
+                   class="btn btn-primary">
+                    {{ _("S'inscrire") }}
+                </a>
+
+            {% endif %}
+
+            <a href="{{ url_for('choisir_langue') }}"
+               class="btn btn-outline">
+                🌐 {{ langue.upper() }}
+            </a>
+
+                <button type="button"
+                    class="theme-toggle"
+                    data-theme-toggle
+                    aria-label="Activer le mode sombre"
+                    title="Mode sombre">☾</button>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<main class="container">
+
+    {% block contenu %}
+    {% endblock %}
+
+</main>
+
+</body>
+
+</html>

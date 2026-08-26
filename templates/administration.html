@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block titre %}{{ _('Administration') }} - SkillUp{% endblock %}
+
+{% block contenu %}
+<h1>{{ _('Administration') }}</h1>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for categorie, message in messages %}
+        <div class="alert alert-{{ categorie }}">{{ message }}</div>
+    {% endfor %}
+{% endwith %}
+
+<section class="admin-grid">
+    <form class="form-card admin-upload" method="POST" action="{{ url_for('modifier_classe_cours') }}">
+        {{ classe_form.hidden_tag() }}
+        <h2>Associer un cours à une classe</h2>
+        <div class="form-group">{{ classe_form.cours_id.label }}{{ classe_form.cours_id(class="form-control") }}</div>
+        <div class="form-group">{{ classe_form.classe.label }}{{ classe_form.classe(class="form-control", placeholder="Exemple : 3e A") }}</div>
+        <small>Laissez vide pour rendre le cours accessible à toutes les classes.</small>
+        <button type="submit" class="btn btn-primary">Enregistrer la classe</button>
+    </form>
+
+    <form class="form-card admin-upload" method="POST" action="{{ url_for('ajouter_lecon') }}">
+        {{ lecon_form.hidden_tag() }}
+        <h2>{{ _('Ajouter une leçon') }}</h2>
+        <div class="form-group">{{ lecon_form.chapitre_id.label }}{{ lecon_form.chapitre_id(class="form-control") }}</div>
+        <div class="form-group">{{ lecon_form.titre.label }}{{ lecon_form.titre(class="form-control") }}</div>
+        <div class="form-group">{{ lecon_form.contenu.label }}{{ lecon_form.contenu(class="form-control", rows="8") }}</div>
+        <div class="form-group">{{ lecon_form.ordre.label }}{{ lecon_form.ordre(class="form-control") }}</div>
+        <button type="submit" class="btn btn-primary">Ajouter la leçon</button>
+    </form>
+    <form class="form-card admin-upload" method="POST" action="{{ url_for('ajouter_media') }}" enctype="multipart/form-data">
+        {{ media_form.hidden_tag() }}
+        <h2>{{ _('Ajouter une image, une vidéo ou un PDF') }}</h2>
+        <small>Pour placer une ressource à la fin du cours, laissez le chapitre et la leçon sur « Fin du cours ».</small>
+        <div class="form-group">{{ media_form.cours_id.label }}{{ media_form.cours_id(class="form-control") }}</div>
+        <div class="form-group">{{ media_form.chapitre_id.label }}{{ media_form.chapitre_id(class="form-control") }}</div>
+        <div class="form-group">{{ media_form.lecon_id.label }}{{ media_form.lecon_id(class="form-control") }}</div>
+        <div class="form-group">{{ media_form.fichier.label }}{{ media_form.fichier(class="form-control") }}<small>PDF, JPG, PNG, GIF, WEBP, MP4, WEBM ou MOV.</small></div>
+        <button type="submit" class="btn btn-primary">Ajouter le média</button>
+    </form>
+</section>
+
+<section class="media-section">
+    <h2>{{ _('Gérer les médias existants') }}</h2>
+    {% for media in medias %}
+        <article class="admin-media-item">
+            <div>
+                <strong>{{ media.nom }}</strong>
+                <small>{{ media.type_media }} | {{ media.cours.titre }}{% if media.chapitre %} | {{ media.chapitre.titre }}{% elif media.lecon %} | {{ media.lecon.titre }}{% endif %}</small>
+            </div>
+            <form method="POST" action="{{ url_for('modifier_media', media_id=media.id) }}" enctype="multipart/form-data">
+                {{ modification_forms[loop.index0].hidden_tag() }}
+                <div class="form-group">{{ modification_forms[loop.index0].cours_id(class="form-control") }}</div>
+                <div class="form-group">{{ modification_forms[loop.index0].chapitre_id(class="form-control") }}</div>
+                <div class="form-group">{{ modification_forms[loop.index0].lecon_id(class="form-control") }}</div>
+                <div class="form-group">{{ modification_forms[loop.index0].fichier(class="form-control") }}</div>
+                <button type="submit" class="btn btn-primary">{{ _('Modifier') }}</button>
+            </form>
+            <form method="POST" action="{{ url_for('supprimer_media', media_id=media.id) }}" onsubmit="return confirm('Supprimer ce média ?');">
+                {{ modification_forms[loop.index0].csrf_token }}
+                <button type="submit" class="btn btn-danger">{{ _('Supprimer') }}</button>
+            </form>
+        </article>
+    {% else %}
+        <p>{{ _('Aucun média ajouté.') }}</p>
+    {% endfor %}
+</section>
+{% endblock %}

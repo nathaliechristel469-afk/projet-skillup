@@ -1,0 +1,7 @@
+.env
+.idea/
+instance/*.db
+__pycache__/
+*.py[cod]
+static/uploads/*
+!.gitkeep
